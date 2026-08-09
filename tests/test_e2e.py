@@ -285,8 +285,10 @@ async def e2e(session_factory, customer, monkeypatch):
     # point them at the test database and the fake retriever.
     mcp_runtime.set_session_factory(session_factory)
     import app.rag.retriever as retriever_module
+    import app.services.knowledge_service as ks_module
 
     monkeypatch.setattr(retriever_module, "get_retriever", lambda: retriever)
+    monkeypatch.setattr(ks_module, "get_retriever", lambda: retriever)
 
     async def override_db():
         async with session_factory() as session:
